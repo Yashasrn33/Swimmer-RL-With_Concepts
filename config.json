@@ -1,0 +1,30 @@
+{
+    "training": {
+        "total_episodes": 500,
+        "max_steps_per_episode": 1000,
+        "update_frequency": 5,
+        "save_frequency": 50,
+        "evaluation_frequency": 25
+    },
+    "ppo": {
+        "learning_rate": 0.0003,
+        "gamma": 0.99,
+        "epsilon": 0.2,
+        "value_coeff": 0.5,
+        "entropy_coeff": 0.01,
+        "max_grad_norm": 0.5,
+        "ppo_epochs": 4,
+        "batch_size": 64,
+        "hidden_dim": 64
+    },
+    "environment": {
+        "name": "Swimmer-v5",
+        "obs_size": 8,
+        "action_size": 2
+    },
+    "paths": {
+        "model_save_path": "./models/best_swimmer.json",
+        "results_dir": "./results",
+        "checkpoint_dir": "./models"
+    }
+}

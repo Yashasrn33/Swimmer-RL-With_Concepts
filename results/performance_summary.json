@@ -1,0 +1,14 @@
+{
+  "total_episodes": 309,
+  "avg_reward": -12.880120745203955,
+  "best_reward": -0.5428582132325562,
+  "worst_reward": -22.91473200363496,
+  "improvement": -1.1124172208760896,
+  "recent_trend": 1.2657724258091463,
+  "performance_distribution": {
+    "excellent": 62,
+    "good": 94,
+    "average": 88,
+    "poor": 65
+  }
+}

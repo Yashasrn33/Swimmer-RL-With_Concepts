@@ -1,0 +1,71 @@
+<concept_spec>
+
+concept Training
+
+purpose
+    to manage training episodes, collect trajectories, and track learning progress
+
+state
+    a set of Sessions with
+        a session String
+        an agent String
+        an environment String
+        a total_episodes Number
+        a current_episode Number
+        a best_reward Number
+        a status String
+
+    a set of Trajectories with
+        a trajectory String
+        a session String
+        an episode_reward Number
+        an episode_length Number
+        a timestamp Number
+
+actions
+    start_session (session: String, agent: String, environment: String, total_episodes: Number) : (session: String)
+        initialize new training session with specified parameters
+        set up tracking for the training run
+        return session id
+    start_session (session: String, agent: String, environment: String, total_episodes: Number) : (error: String)
+        if session creation fails, describe error
+        return error description
+
+    run_episode (session: String) : (session: String, trajectory: String, episode_reward: Number, episode_length: Number)
+        execute one complete episode of training
+        collect trajectory data and performance metrics
+        update session statistics
+        return session id, trajectory id, and episode results
+    run_episode (session: String) : (error: String)
+        if episode execution fails, describe error
+        return error description
+
+    update_best (session: String, reward: Number) : (session: String)
+        update best reward if current reward is higher
+        return session id
+    update_best (session: String, reward: Number) : (error: String)
+        if update fails, describe error
+        return error description
+
+    complete_session (session: String) : (session: String)
+        mark training session as completed
+        finalize statistics and cleanup
+        return session id
+    complete_session (session: String) : (error: String)
+        if completion fails, describe error
+        return error description
+
+queries
+    _getSession (session: String) : (session: String, agent: String, environment: String, total_episodes: Number, current_episode: Number, best_reward: Number, status: String)
+        retrieve training session state
+    _getTrajectories (session: String) : (trajectory: String, session: String, episode_reward: Number, episode_length: Number, timestamp: Number)
+        retrieve all trajectories for a session
+    _getRecentTrajectories (session: String, count: Number) : (trajectory: String, session: String, episode_reward: Number, episode_length: Number, timestamp: Number)
+        retrieve the most recent N trajectories for a session
+
+operational principle
+    after start_session (session: s, agent: a, environment: "Swimmer-v5", total_episodes: 100) : (session: s)
+    and run_episode (session: s) : (session: s, trajectory: t, episode_reward: 15.2, episode_length: 1000)
+    then _getSession (session: s) shows updated episode count and potentially updated best reward
+
+</concept_spec>

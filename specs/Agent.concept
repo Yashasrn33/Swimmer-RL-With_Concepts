@@ -1,0 +1,87 @@
+<concept_spec>
+
+concept Agent
+
+purpose 
+    to select actions based on observations and learn from environment feedback
+
+state
+    a set of Agents with
+        an agent String
+        a model String
+        a policy_type String
+        a training Boolean
+        a episode_count Number
+        a total_reward Number
+
+    a set of Experiences with
+        an experience String
+        an agent String
+        an obs Array
+        an action Array
+        a reward Number
+        a next_obs Array
+        a done Boolean
+
+actions
+    create (agent: String, policy_type: String) : (agent: String)
+        initialize new agent with specified policy type (random, ppo, etc.)
+        set up model architecture if needed
+        return agent id
+    create (agent: String, policy_type: String) : (error: String)
+        if agent creation fails, describe error
+        return error description
+
+    select_action (agent: String, obs: Array) : (agent: String, action: Array)
+        process observation through agent's policy
+        generate action based on current policy (random or learned)
+        return agent id and selected action
+    select_action (agent: String, obs: Array) : (error: String)
+        if action selection fails or agent not found, describe error
+        return error description
+
+    store_experience (agent: String, obs: Array, action: Array, reward: Number, next_obs: Array, done: Boolean) : (agent: String, experience: String)
+        record experience tuple for learning
+        associate experience with agent
+        return agent id and experience id
+    store_experience (agent: String, obs: Array, action: Array, reward: Number, next_obs: Array, done: Boolean) : (error: String)
+        if experience storage fails, describe error
+        return error description
+
+    update_policy (agent: String) : (agent: String)
+        perform learning update using stored experiences
+        update policy parameters based on collected data
+        return agent id
+    update_policy (agent: String) : (error: String)
+        if policy update fails, describe error
+        return error description
+
+    save_model (agent: String, path: String) : (agent: String)
+        save agent's model to specified path
+        return agent id
+    save_model (agent: String, path: String) : (error: String)
+        if save fails, describe error
+        return error description
+
+    load_model (agent: String, path: String) : (agent: String)
+        load agent's model from specified path
+        return agent id
+    load_model (agent: String, path: String) : (error: String)
+        if load fails, describe error
+        return error description
+
+queries
+    _getAgent (agent: String) : (agent: String, model: String, policy_type: String, training: Boolean, episode_count: Number, total_reward: Number)
+        retrieve agent state
+    _getExperiences (agent: String) : (experience: String, agent: String, obs: Array, action: Array, reward: Number, next_obs: Array, done: Boolean)
+        retrieve all experiences for an agent
+    _getRecentExperiences (agent: String, count: Number) : (experience: String, agent: String, obs: Array, action: Array, reward: Number, next_obs: Array, done: Boolean)
+        retrieve the most recent N experiences for an agent
+
+operational principle
+    after create (agent: a, policy_type: "ppo") : (agent: a)
+    and select_action (agent: a, obs: [1.0, 2.0, 3.0]) : (agent: a, action: [0.5, -0.3])
+    and store_experience (agent: a, obs: [1.0, 2.0, 3.0], action: [0.5, -0.3], reward: 1.5, next_obs: [1.1, 2.1, 3.1], done: false) : (agent: a, experience: e)
+    then _getAgent (agent: a) shows agent with accumulated experience data
+
+</concept_spec>

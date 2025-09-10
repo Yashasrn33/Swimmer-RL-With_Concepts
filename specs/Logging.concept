@@ -1,0 +1,70 @@
+<concept_spec>
+
+concept Logging
+
+purpose
+    to track training progress, save performance data, and generate visualizations
+
+state
+    a set of Loggers with
+        a logger String
+        a output_dir String
+        a session String
+        a log_level String
+
+    a set of Metrics with
+        a metric String
+        a logger String
+        a episode Number
+        a reward Number
+        a loss Number
+        a timestamp Number
+
+actions
+    create_logger (logger: String, output_dir: String, session: String) : (logger: String)
+        initialize new logger for training session
+        create output directory if needed
+        return logger id
+    create_logger (logger: String, output_dir: String, session: String) : (error: String)
+        if logger creation fails, describe error
+        return error description
+
+    log_episode (logger: String, episode: Number, reward: Number, loss: Number) : (logger: String, metric: String)
+        record episode metrics to log
+        save data to persistent storage
+        return logger id and metric id
+    log_episode (logger: String, episode: Number, reward: Number, loss: Number) : (error: String)
+        if logging fails, describe error
+        return error description
+
+    save_plot (logger: String, plot_type: String) : (logger: String, file_path: String)
+        generate and save visualization plot
+        create plot file in output directory
+        return logger id and file path
+    save_plot (logger: String, plot_type: String) : (error: String)
+        if plot generation fails, describe error
+        return error description
+
+    export_csv (logger: String) : (logger: String, file_path: String)
+        export all metrics to CSV file
+        save in output directory
+        return logger id and file path
+    export_csv (logger: String) : (error: String)
+        if export fails, describe error
+        return error description
+
+queries
+    _getLogger (logger: String) : (logger: String, output_dir: String, session: String, log_level: String)
+        retrieve logger configuration
+    _getMetrics (logger: String) : (metric: String, logger: String, episode: Number, reward: Number, loss: Number, timestamp: Number)
+        retrieve all metrics for a logger
+    _getRecentMetrics (logger: String, count: Number) : (metric: String, logger: String, episode: Number, reward: Number, loss: Number, timestamp: Number)
+        retrieve the most recent N metrics
+
+operational principle
+    after create_logger (logger: l, output_dir: "./results", session: s) : (logger: l)
+    and log_episode (logger: l, episode: 1, reward: 10.5, loss: 0.3) : (logger: l, metric: m)
+    and save_plot (logger: l, plot_type: "reward") : (logger: l, file_path: "./results/reward_plot.png")
+    then the training progress is persistently tracked and visualized
+
+</concept_spec>

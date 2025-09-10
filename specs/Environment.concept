@@ -1,0 +1,62 @@
+<concept_spec>
+
+concept Environment
+
+purpose
+    to interface with the Gymnasium Swimmer-v5 environment and manage episode lifecycle
+
+state
+    a set of Episodes with
+        an episode String
+        an environment String
+        a current_obs Array
+        a total_reward Number
+        a step_count Number
+        a done Boolean
+
+actions
+    create (environment: String) : (episode: String, obs: Array)
+        initialize a new Swimmer-v5 environment instance
+        reset the environment and get initial observation
+        create new episode with fresh state
+        return episode id and initial observation
+    create (environment: String) : (error: String)
+        if environment initialization fails, describe error
+        return error description
+
+    step (episode: String, action: Array) : (episode: String, obs: Array, reward: Number, done: Boolean, info: Object)
+        execute the given action in the environment
+        advance one timestep and get new observation, reward, termination status
+        update episode state with new values
+        return episode id and step results
+    step (episode: String, action: Array) : (error: String)
+        if step execution fails or episode not found, describe error
+        return error description
+
+    reset (episode: String) : (episode: String, obs: Array)
+        reset the environment to initial state
+        clear episode statistics and get fresh observation
+        return episode id and initial observation
+    reset (episode: String) : (error: String)
+        if reset fails or episode not found, describe error
+        return error description
+
+    render (episode: String) : (episode: String)
+        render the current environment state to screen
+        return episode id
+    render (episode: String) : (error: String)
+        if rendering fails or episode not found, describe error
+        return error description
+
+queries
+    _getEpisode (episode: String) : (episode: String, environment: String, current_obs: Array, total_reward: Number, step_count: Number, done: Boolean)
+        retrieve current episode state
+    _getAllEpisodes () : (episode: String, environment: String, current_obs: Array, total_reward: Number, step_count: Number, done: Boolean)
+        retrieve all episode states
+
+operational principle
+    after create (environment: "Swimmer-v5") : (episode: e, obs: o)
+    and step (episode: e, action: [0.1, 0.2, 0.3, 0.4]) : (episode: e, obs: o2, reward: r, done: false, info: {})
+    then _getEpisode (episode: e) shows updated state with new observation and accumulated reward
+
+</concept_spec>
